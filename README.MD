@@ -1,6 +1,10 @@
 <p align="center">
-  <img src="Useful Information/Kangaroo.png" width="800">
-  <img src="Useful Information/FunkyFish.png" width="800">
+  <img src="Useful Information/FunkyFish.png" width="260">
+  <img src="Useful Information/Kangaroo.png" width="260">
+  <img src="Useful Information/Markham.png" width="260">
+  <img src="Useful Information/BanBam.png" width="260">
+  <img src="Useful Information/StrengthAndSkill.png" width="260">
+  <img src="Useful Information/Ikki.png" width="260">
 </p>
 
 <h1 align="center">Kangaroo FPGA Core</h1>
@@ -26,25 +30,21 @@ This core targets MiSTer FPGA and aims for accurate gameplay behavior, video tim
 | Field        | Value |
 |--------------|--------|
 | Core Name    | Kangaroo |
-| Developer    | Sun Electronics |
+| Developer    | Sun Electronics (and licensees) |
 | Players      | 1–2 alternating |
 
 ## Games
 
-| Game | Year | Genre | MAME set | Board |
-|------|------|-------|----------|-------|
-| Kangaroo | 1982 | Platform | `kangaroo` | Kangaroo |
-| Kangaroo (Atari) | 1982 | Platform | `kangarooa` | Kangaroo |
-| Kangaroo (Löwen-Automaten) | 1982 | Platform | `kangarool` | Kangaroo |
-| Kangaroo (bootleg) | 1982 | Platform | `kangaroob` | Kangaroo |
-| Funky Fish | 1981 | Platform | `fnkyfish` | Kangaroo |
-| Markham | 1983 | Shooter | `markham` | Markham |
-| Strength & Skill | 1984 | Sports | `strnskil` | Markham |
-| The Guiness (Japan) | 1984 | Sports | `guiness` | Markham |
-| BanBam | 1984 | Maze | `banbam` | Markham |
-| Pettan Pyuu (Japan) | 1984 | Maze | `pettanp` | Markham |
-| Ikki (Japan) | 1985 | Action | `ikki` | Markham |
-| Farmers Rebellion | 1985 | Action | `farmer` | Markham |
+6 games, plus 6 other versions in `_alternatives`:
+
+| Game | Year | Genre | MAME set | Other versions (`_alternatives`) |
+|------|------|-------|----------|----------------------------------|
+| Funky Fish | 1981 | Platform | `fnkyfish` | – |
+| Kangaroo | 1982 | Platform | `kangaroo` | Kangaroo (Atari), Kangaroo (Bootleg), Kangaroo (Löwen-Automaten) |
+| Markham | 1983 | Shooter | `markham` | – |
+| BanBam | 1984 | Maze | `banbam` | Pettan Pyuu (Japan) |
+| Strength & Skill | 1984 | Sports | `strnskil` | The Guiness (Japan) |
+| Ikki | 1985 | Action | `ikki` | Farmers Rebellion |
 
 ---
 
@@ -52,58 +52,13 @@ This core targets MiSTer FPGA and aims for accurate gameplay behavior, video tim
 
 Default MiSTer gamepad mapping:
 
-| Kangaroo |
-| Input | Action |
-|-------|--------|
-| D-Pad / Joystick | Move |
-| A | Jump |
-| B | Punch |
-| Select | Insert Coin |
-| Start | 1 Player Start |
-| Right Shoulder | 2 Player Start |
-| Left Shoulder | Pause |
-
-| Funky Fish |
-| Input | Action |
-|-------|--------|
-| D-Pad / Joystick | Move |
-| A | Not Used |
-| B | Bubbles / Tongue |
-| Select | Insert Coin |
-| Start | 1 Player Start |
-| Right Shoulder | 2 Player Start |
-| Left Shoulder | Pause |
-
-| Markham, Strength & Skill, The Guiness |
-| Input | Action |
-|-------|--------|
-| D-Pad / Joystick | Move (8-way) |
-| A | Button 1 (Fire) |
-| B | Button 2 |
-| Select | Insert Coin |
-| Start | 1 Player Start |
-| Right Shoulder | 2 Player Start |
-| Left Shoulder | Pause |
-
-| BanBam, Pettan Pyuu |
-| Input | Action |
-|-------|--------|
-| D-Pad / Joystick | Move (4-way) |
-| A | Button 1 |
-| Select | Insert Coin |
-| Start | 1 Player Start |
-| Right Shoulder | 2 Player Start |
-| Left Shoulder | Pause |
-
-| Ikki, Farmers Rebellion |
-| Input | Action |
-|-------|--------|
-| D-Pad / Joystick | Move (8-way) |
-| A | Button 1 (Fire) |
-| Select | Insert Coin |
-| Start | 1 Player Start |
-| Right Shoulder | 2 Player Start |
-| Left Shoulder | Pause |
+| Games | D-Pad / Joystick | A | B | Select | Start | Right Shoulder | Left Shoulder |
+|-------|------------------|---|---|--------|-------|----------------|---------------|
+| Funky Fish | Move (8-way) | – | Bubbles / Tongue | Coin | Start 1P | Start 2P | Pause |
+| Kangaroo | Move (8-way) | Jump | Punch | Coin | Start 1P | Start 2P | Pause |
+| Markham, Strength & Skill | Move (8-way) | Fire | Button 2 | Coin | Start 1P | Start 2P | Pause |
+| BanBam | Move (4-way) | Fire | – | Coin | Start 1P | Start 2P | Pause |
+| Ikki | Move (8-way) | Fire | – | Coin | Start 1P | Start 2P | Pause |
 
 ---
 
@@ -112,6 +67,7 @@ Default MiSTer gamepad mapping:
 - Arcade-accurate CPU timing
 - Sprite priority and layer handling
 - High score saving support on every game
+- Flip Screen option: the whole picture turned 180° in the core (HDMI and analog)
 - Two arcade boards in one core (Kangaroo, Markham)
 - MiSTer-compatible .mra provided
 - Verified ROM definitions with checksums
